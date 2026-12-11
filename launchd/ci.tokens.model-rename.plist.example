@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>Label</key>
+	<string>ci.tokens.model-rename</string>
+	<key>ProgramArguments</key>
+	<array>
+		<!-- Absolute path to python3; replace __PYTHON3__. -->
+		<string>__PYTHON3__</string>
+		<!-- Absolute path to tokens-model-rename.py; replace __SCRIPT_DIR__. -->
+		<string>__SCRIPT_DIR__/tokens-model-rename.py</string>
+		<string>--port</string>
+		<string>8787</string>
+	</array>
+	<key>RunAtLoad</key>
+	<true/>
+	<key>KeepAlive</key>
+	<true/>
+	<key>ProcessType</key>
+	<string>Background</string>
+	<!-- Replace __LOG__ with an absolute log path. -->
+	<key>StandardOutPath</key>
+	<string>__LOG__</string>
+	<key>StandardErrorPath</key>
+	<string>__LOG__</string>
+</dict>
+</plist>

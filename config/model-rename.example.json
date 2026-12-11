@@ -1,0 +1,33 @@
+{
+  "providerId": "qoder",
+  "rename": {
+    "dfmodel": "DeepSeek-Flash",
+    "dmodel": "DeepSeek-V4-Pro",
+    "mmodel": "MiniMax-M3.1-Flash",
+    "mmodel_latest": "MiniMax-M4",
+    "qmodel": "Qwen3.7-Plus",
+    "qfmodel": "Qwen3.8-Flash",
+    "qmodel_38o": "Qwen3.8-Omni-Flash",
+    "qmodel_38max": "Qwen3.8-Max",
+    "qmodel_latest": "Qwen4-Max",
+    "qmodel_latest_preview": "Qwen4-Max-Preview",
+    "q37fmodel": "Qwen3.7-Flash",
+    "gmodel": "GLM-5.3",
+    "gfmodel": "GLM-5.3-Flash",
+    "gm51model": "GLM-5.2",
+    "gmodel_latest": "GLM-5.4",
+    "kmodel": "Kimi-K2.8-Preview",
+    "kmodel_latest": "Kimi-K3.1-Pro",
+    "xmodel": "MiMo-V2.6-Pro",
+    "cmodel": "Cantus",
+    "jmodel": "Step-5",
+    "lmodel": "QoDuck",
+    "hmodel": "HungerG",
+    "auto": "Auto",
+    "ultimate": "Ultimate",
+    "performance": "Performance",
+    "efficient": "Efficient",
+    "lite": "Lite",
+    "fast": "Fast"
+  }
+}

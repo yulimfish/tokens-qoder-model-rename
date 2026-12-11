@@ -1,0 +1,43 @@
+#!/bin/sh
+# Run `tokens serve` through the local model-rename proxy.
+#
+# Used as the ProgramArguments of a launchd/systemd service so scheduled
+# submissions get the same model renaming as manual ones. Waits briefly for the
+# proxy to come up, which matters when both start at login.
+set -eu
+
+PORT="${TOKENS_RENAME_PORT:-8787}"
+BASE="http://127.0.0.1:$PORT"
+
+find_tokens() {
+    if [ -n "${TOKENS_BIN:-}" ]; then
+        echo "$TOKENS_BIN"
+        return
+    fi
+    for candidate in \
+        "$(command -v tokens 2>/dev/null || true)" \
+        /opt/homebrew/opt/tokens/bin/tokens \
+        /opt/homebrew/bin/tokens \
+        /usr/local/bin/tokens \
+        "$HOME/.local/bin/tokens"; do
+        if [ -n "$candidate" ] && [ -x "$candidate" ]; then
+            echo "$candidate"
+            return
+        fi
+    done
+}
+
+TOKENS_BIN=$(find_tokens)
+if [ -z "$TOKENS_BIN" ]; then
+    echo "tokens binary not found; install it or set TOKENS_BIN" >&2
+    exit 1
+fi
+
+i=0
+while ! curl -fsS --max-time 1 "$BASE/health" >/dev/null 2>&1; do
+    i=$((i + 1))
+    [ "$i" -ge 100 ] && break
+    sleep 0.2
+done
+
+TOKENS_API_URL="$BASE" exec "$TOKENS_BIN" serve "$@"

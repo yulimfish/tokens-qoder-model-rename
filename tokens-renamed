@@ -1,0 +1,53 @@
+#!/bin/sh
+# Run `tokens` through the local model-rename proxy.
+#
+#   tokens-renamed submit -c qoder --replace
+#
+# Starts the proxy if it is not already listening, then forwards all arguments.
+set -eu
+
+PORT="${TOKENS_RENAME_PORT:-8787}"
+BASE="http://127.0.0.1:$PORT"
+SCRIPT_DIR=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)
+LOG_DIR="${XDG_STATE_HOME:-$HOME/.local/share}"
+LOG_FILE="$LOG_DIR/tokens-model-rename.log"
+
+find_tokens() {
+    if [ -n "${TOKENS_BIN:-}" ]; then
+        echo "$TOKENS_BIN"
+        return
+    fi
+    for candidate in \
+        "$(command -v tokens 2>/dev/null || true)" \
+        /opt/homebrew/opt/tokens/bin/tokens \
+        /opt/homebrew/bin/tokens \
+        /usr/local/bin/tokens \
+        "$HOME/.local/bin/tokens"; do
+        if [ -n "$candidate" ] && [ -x "$candidate" ]; then
+            echo "$candidate"
+            return
+        fi
+    done
+}
+
+TOKENS_BIN=$(find_tokens)
+if [ -z "$TOKENS_BIN" ]; then
+    echo "tokens binary not found; install it or set TOKENS_BIN" >&2
+    exit 1
+fi
+
+if ! curl -fsS --max-time 1 "$BASE/health" >/dev/null 2>&1; then
+    mkdir -p "$LOG_DIR"
+    nohup python3 "$SCRIPT_DIR/tokens-model-rename.py" --port "$PORT" \
+        >>"$LOG_FILE" 2>&1 &
+    i=0
+    while [ "$i" -lt 50 ]; do
+        if curl -fsS --max-time 1 "$BASE/health" >/dev/null 2>&1; then
+            break
+        fi
+        sleep 0.1
+        i=$((i + 1))
+    done
+fi
+
+TOKENS_API_URL="$BASE" exec "$TOKENS_BIN" "$@"

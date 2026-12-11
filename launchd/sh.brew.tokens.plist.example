@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>KeepAlive</key>
+	<true/>
+	<key>Label</key>
+	<string>sh.brew.tokens</string>
+	<key>ProgramArguments</key>
+	<array>
+		<!-- Replace __SCRIPT_DIR__. This wrapper sets TOKENS_API_URL and runs
+		     `tokens serve`, so scheduled submissions use the rename proxy. -->
+		<string>__SCRIPT_DIR__/tokens-serve-renamed</string>
+	</array>
+	<key>RunAtLoad</key>
+	<true/>
+	<key>StandardErrorPath</key>
+	<string>/opt/homebrew/var/log/tokens.log</string>
+	<key>StandardOutPath</key>
+	<string>/opt/homebrew/var/log/tokens.log</string>
+</dict>
+</plist>
